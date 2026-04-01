@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Sara VIP 🌟</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Arial", sans-serif;
+        overflow: hidden;
+        text-align: center;
+        background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        color: white;
+        cursor: crosshair;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      h1 {
+        margin-top: 50px;
+        font-size: 50px;
+        text-shadow: 0 0 25px white;
+      }
+
+      .heart-wrapper {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 20px auto;
+        cursor: pointer;
+        animation: glow 2s infinite alternate;
+      }
+
+      @keyframes glow {
+        0% {
+          box-shadow: 0 0 20px red;
+        }
+        50% {
+          box-shadow: 0 0 40px orange, 0 0 50px yellow, 0 0 60px pink;
+        }
+        100% {
+          box-shadow: 0 0 20px red;
+        }
+      }
+
+      .heart {
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        background: red;
+        top: 30px;
+        left: 30px;
+        transform: rotate(-45deg);
+        animation: beat 1s infinite;
+      }
+
+      .heart:before,
+      .heart:after {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        background: red;
+        border-radius: 50%;
+      }
+
+      .heart:before {
+        top: -70px;
+        left: 0;
+      }
+      .heart:after {
+        left: 70px;
+        top: 0;
+      }
+
+      .name {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 32px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        text-shadow: 0 0 15px white;
+      }
+
+      @keyframes beat {
+        0% {
+          transform: rotate(-45deg) scale(1);
+        }
+        50% {
+          transform: rotate(-45deg) scale(1.15);
+        }
+        100% {
+          transform: rotate(-45deg) scale(1);
+        }
+      }
+
+      .message-long {
+        margin-top: 30px;
+        font-size: 24px;
+        font-weight: bold;
+        text-shadow: 0 0 15px white;
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        display: none;
+        line-height: 1.5;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .falling,
+      .confetti,
+      .particle,
+      .trail,
+      .sparkle {
+        position: absolute;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh);
+        }
+        100% {
+          transform: translateY(110vh);
+        }
+      }
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+      @keyframes particle-float {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(-20px) scale(0.5);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 0.5;
+        }
+      }
+      @keyframes sparkle-fade {
+        0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+      }
+
+      button {
+        padding: 15px 40px;
+        font-size: 20px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: white;
+        color: #ff4d6d;
+        margin-top: 30px;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Happy Birthday 🎂</h1>
+    <div class="heart-wrapper" onclick="miniExplosion(event)">
+      <div class="heart"></div>
+      <div class="name" id="typedName"></div>
+    </div>
+
+    <button onclick="showExtraWow()">Open Your Surprise!</button>
+
+    <div class="message-long" id="longMessage"></div>
+
+    <script>
+      const longText = `Happy Bday 😘💖
+I’m so lucky to have you in my life 🫶 You always make me smile and feel special 😍
+Hope your day is full of love, laughter, and all the things that make you happy 🌸✨
+Can’t wait to make more fun memories together 🤪 Love you soooo much!! 💕`;
+
+      // متغيرات لتخزين الـ intervals
+      let heartsInterval, confettiInterval, particlesInterval;
+
+      function showExtraWow() {
+        // مسح النصوص القديمة
+        const messageEl = document.getElementById("longMessage");
+        const nameEl = document.getElementById("typedName");
+        messageEl.innerHTML = "";
+        nameEl.innerHTML = "";
+
+        messageEl.style.display = "block";
+        messageEl.style.opacity = 0;
+        setTimeout(() => (messageEl.style.opacity = 1), 100);
+
+        typeMessageWithSparkle(longText, messageEl);
+        typeName("SARA 🎉");
+
+        // إنشاء المؤثرات مرة واحدة
+        if (!heartsInterval) heartsInterval = setInterval(createHearts, 300);
+        if (!confettiInterval)
+          confettiInterval = setInterval(createConfetti, 100);
+        if (!particlesInterval)
+          particlesInterval = setInterval(createParticles, 200);
+      }
+
+      function typeMessageWithSparkle(text, element) {
+        let i = 0;
+        element.innerHTML = "";
+        function typing() {
+          if (i < text.length) {
+            let char = text.charAt(i);
+            element.innerHTML += char;
+            if (char !== " ") {
+              createSparkle(
+                Math.random() * window.innerWidth,
+                element.offsetTop + 50
+              );
+            }
+            i++;
+            setTimeout(typing, 50);
+          }
+        }
+        typing();
+      }
+
+      function createSparkle(x, y) {
+        let sp = document.createElement("div");
+        sp.className = "sparkle";
+        sp.style.left = x + "px";
+        sp.style.top = y + "px";
+        let size = Math.random() * 8 + 4;
+        sp.style.width = sp.style.height = size + "px";
+        sp.style.backgroundColor = `hsl(${Math.random() * 360},100%,75%)`;
+        sp.style.borderRadius = "50%";
+        sp.style.animation = `sparkle-fade 0.8s forwards`;
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 800);
+      }
+
+      function typeName(text) {
+        let i = 0;
+        let speed = 200;
+        function typing() {
+          if (i < text.length) {
+            document.getElementById("typedName").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+        typing();
+      }
+
+      function createHearts() {
+        let heart = document.createElement("div");
+        heart.className = "falling";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 25 + 15 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+
+      function createConfetti() {
+        let conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.top = "-10vh";
+        conf.style.backgroundColor = `hsl(${Math.random() * 360},100%,75%)`;
+        conf.style.width = conf.style.height = Math.random() * 10 + 5 + "px";
+        conf.style.animation = `confetti-fall ${Math.random() * 2 + 3}s linear`;
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+      }
+
+      function createParticles() {
+        let part = document.createElement("div");
+        part.className = "particle";
+        part.style.left = Math.random() * 100 + "vw";
+        part.style.top = Math.random() * 100 + "vh";
+        part.style.width = part.style.height = Math.random() * 4 + 2 + "px";
+        part.style.backgroundColor = "white";
+        part.style.borderRadius = "50%";
+        part.style.animation = `particle-float ${
+          Math.random() * 3 + 2
+        }s infinite alternate`;
+        document.body.appendChild(part);
+        setTimeout(() => part.remove(), 5000);
+      }
+
+      // mini explosion عند click على القلب
+      function miniExplosion(e) {
+        for (let i = 0; i < 20; i++) {
+          let conf = document.createElement("div");
+          conf.className = "confetti";
+          conf.style.left = e.clientX + (Math.random() * 100 - 50) + "px";
+          conf.style.top = e.clientY + (Math.random() * 100 - 50) + "px";
+          conf.style.width = conf.style.height = Math.random() * 10 + 5 + "px";
+          conf.style.backgroundColor = `hsl(${Math.random() * 360},100%,75%)`;
+          conf.style.animation = `confetti-fall ${
+            Math.random() * 1 + 1
+          }s linear`;
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 1000);
+        }
+        for (let i = 0; i < 15; i++) {
+          createSparkle(
+            e.clientX + (Math.random() * 100 - 50),
+            e.clientY + (Math.random() * 100 - 50)
+          );
+        }
+      }
+
+      // Rainbow trail follows mouse
+      document.addEventListener("mousemove", (e) => {
+        let trail = document.createElement("div");
+        trail.className = "trail";
+        let size = Math.random() * 8 + 4;
+        trail.style.width = trail.style.height = size + "px";
+        trail.style.backgroundColor = `hsl(${Math.random() * 360},100%,75%)`;
+        trail.style.left = e.clientX + "px";
+        trail.style.top = e.clientY + "px";
+        trail.style.borderRadius = "50%";
+        trail.style.opacity = 0.8;
+        document.body.appendChild(trail);
+        setTimeout(() => trail.remove(), 500);
+      });
+    </script>
+  </body>
+</html>
